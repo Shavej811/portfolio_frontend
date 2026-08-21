@@ -1,16 +1,9 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import banner from '../../../assets/shavej_banner.png';
 import './home.css';
 import ProjectsOverview from './Projects/ProjectsOverview';
 import SkillsOverview from './Skills/SkillsOverview';
 import ContactOverview from './Contact/ContactOverview';
-
-const NAV_LINKS = [
-  { label: 'About me', to: '/about' },
-  { label: 'Skills', to: '/skills' },
-  { label: 'Portfolio', to: '/projects' },
-];
 
 function Home() {
   useEffect(() => {
