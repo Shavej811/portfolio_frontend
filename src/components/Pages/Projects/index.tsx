@@ -1,113 +1,160 @@
 import './projects.css';
+import JoyalukkasLogo from '../../../assets/Joyalukkas.png'
+import MuftiLogo from '../../../assets/mufti.png'
+import PharmasourceLogo from '../../../assets/Pharmasource.png'
+import AsicsLogo from '../../../assets/Asics.png'
+import WildcraftLogo from '../../../assets/Wildcraft.png'
+import NaturesBasketLogo from '../../../assets/NaturesBasket.png'
 
 const PROJECTS = [
   {
     id: '01',
-    name: 'ShopSwift',
-    tagline: 'E-commerce mobile experience, reimagined.',
+    name: 'Joyalukkas Jewellery Shopping',
+    logo : JoyalukkasLogo,
+    tagline: 'A World of Jewellery, One Tap Away, Explore your favourite Jewellery within India.',
     type: 'Mobile App',
     status: 'Live',
-    year: '2024',
+    year: '2025',
     description:
-      'A full-featured cross-platform e-commerce app with real-time inventory, Stripe payments, order tracking, and push notifications. Built for speed and scale.',
-    tech: ['React Native', 'Expo', 'Redux Toolkit', 'Stripe', 'Firebase'],
+      'A feature-rich jewellery e-commerce app offering seamless product discovery, personalised shopping, secure payments, store integration, order tracking, and real-time notifications. Built to deliver a premium and reliable jewellery shopping experience.',
+    tech: ['React Native', 'Redux Toolkit', 'Payu','Razorpay', 'Firebase', 'Mo-engage', 'GA4 - Analytics'],
     metrics: [
-      { n: '10k+', l: 'Active Users' },
-      { n: '4.8★', l: 'App Store' },
-      { n: '38%', l: 'Faster Checkout' },
+      { n: '1L+', l: 'Active Users' },
+      { n: '4.7★', l: 'Play Store' },
+      { n: '4.7★', l: 'App Store' },
+      { n: '99%', l: 'Faster Checkout' },
     ],
-    links: { live: '#', github: '#' },
-    accent: '#2730C4',
+    links: { 
+      live: 'https://play.google.com/store/apps/details?id=com.joyalukkas.mcstaging.twa&hl=en_IN', 
+      // github: '#' 
+    },
+    accent: '#840614',
   },
   {
     id: '02',
-    name: 'TrackFlow',
-    tagline: 'Build habits. Track streaks. Stay consistent.',
+    name: 'Joyalukkas Jewellery - Global',
+    logo : JoyalukkasLogo,
+    tagline: 'A Global Jewellery Experience, Designed for Everyone.',
     type: 'Mobile App',
     status: 'Live',
-    year: '2024',
+    year: '2026',
     description:
-      'A productivity and habit-tracking app with streak analytics, smart push reminders, cloud sync across devices, and a clean minimal interface users love.',
-    tech: ['React Native', 'Firebase', 'React Query', 'Reanimated'],
+      'A global jewellery shopping platform designed for seamless browsing, product discovery, secure checkout, order management, and personalised experiences. Built to provide a consistent and premium digital jewellery experience across markets.',
+     tech: ['React Native', 'TypeScript', 'Redux ToolKit', 'Tap Pay', 'Stripe','Google Maps', 'Apple Maps','Graphql', 'Firebase', 'Mo-engage'],
     metrics: [
-      { n: '2k+', l: 'Downloads' },
-      { n: '91%', l: 'Retention' },
-      { n: '60fps', l: 'Animations' },
+       { n: '1L+', l: 'Active Users' },
+      { n: '4.7★', l: 'Play Store' },
+      { n: '4.6★', l: 'App Store' },
+      { n: '99%', l: 'Faster Checkout' },
     ],
-    links: { live: '#', github: '#' },
-    accent: '#0f766e',
+    links: { live: 'https://play.google.com/store/apps/details?id=app.bank.joyalukasapp&hl=en_IN', github: '#' },
+    accent: '#840614',
   },
   {
     id: '03',
-    name: 'Dashify',
-    tagline: 'Analytics dashboard for modern SaaS teams.',
-    type: 'Web App',
+    name: "Nature's Basket Gourmet App",
+    logo : NaturesBasketLogo,
+    tagline: 'A Premium Grocery Experience, Designed for Modern Living.',
+    type: 'Mobile App',
     status: 'Live',
     year: '2023',
     description:
-      'A SaaS analytics platform with real-time KPI cards, filterable data tables, multi-chart views, and one-click CSV exports. Used by 50+ small businesses.',
-    tech: ['React.js', 'TypeScript', 'Recharts', 'REST API', 'Tailwind'],
+      'A premium grocery and gourmet food shopping app featuring curated products, personalised discovery, seamless checkout, order tracking, and convenient delivery management. Built to make premium grocery shopping effortless and engaging.',
+      tech: ['React Native','Typescript', 'Firebase', 'React Query', 'Reanimated', 'Google Maps', 'Live Location'],
+
     metrics: [
-      { n: '50+', l: 'Businesses' },
-      { n: '12', l: 'Chart Types' },
-      { n: '22%', l: 'Bundle Reduction' },
+      { n: '10L+', l: 'Downloads' },
+      { n: '4.1★', l: 'Play Store' },
+      { n: '3.6★', l: 'App Store' },
+      { n: '95%', l: 'Faster Checkout' },
     ],
-    links: { live: '#', github: '#' },
-    accent: '#7c3aed',
+    links: { live: 'https://play.google.com/store/apps/details?id=com.godrej.naturesbasketltd&hl=en_IN', github: '#' },
+    accent: '#21074e',
   },
   {
     id: '04',
-    name: 'Folio.dev',
-    tagline: 'Your portfolio, live in under 5 minutes.',
-    type: 'Web App',
+    name: 'Wildcraft Shopping',
+    logo : WildcraftLogo,
+    tagline: 'Gear Up for Every Adventure.',
+    type: 'Mobile App',
     status: 'Live',
     year: '2023',
     description:
-      'A portfolio builder where developers fill a form and get a fully generated, deployed portfolio page. Supports custom themes, domains, and project showcases.',
-    tech: ['React.js', 'Vite', 'Framer Motion', 'Node.js', 'Vercel'],
+      'A feature-rich outdoor and lifestyle shopping app offering intuitive product discovery, category browsing, secure payments, order tracking, and personalised shopping experiences. Built for a fast, seamless, and mobile-first retail experience.',
+    tech: ['React Native', 'Expo', 'Firebase', 'Zustand', 'Live - Search', 'Insider - Tracking'],
     metrics: [
-      { n: '500+', l: 'Portfolios Built' },
-      { n: '5min', l: 'Time to Deploy' },
-      { n: '8', l: 'Themes' },
+      { n: '5L+', l: 'Downloads' },
+      { n: '4.1★', l: 'Play Store' },
+      { n: '3.6★', l: 'App Store' },
+      { n: '95%', l: 'Faster Checkout' },
     ],
     links: { live: '#', github: '#' },
-    accent: '#b45309',
+    accent: '#e35205',
   },
   {
     id: '05',
-    name: 'MediBook',
-    tagline: 'Doctor appointments, simplified.',
-    type: 'Mobile App',
-    status: 'In Progress',
-    year: '2025',
-    description:
-      'A healthcare appointment booking app with real-time slot availability, doctor profiles, video consultations, and prescription management. Built for clinics and patients.',
-    tech: ['React Native', 'Expo', 'Supabase', 'WebRTC', 'Zustand'],
-    metrics: [
-      { n: '3', l: 'Clinic Pilots' },
-      { n: 'HIPAA', l: 'Compliant' },
-      { n: 'Live', l: 'Video Calls' },
-    ],
-    links: { live: '#', github: '#' },
-    accent: '#0284c7',
-  },
-  {
-    id: '06',
-    name: 'Rentify',
+    name: 'Asics India',
+    logo : AsicsLogo,
     tagline: 'Find your next home, not just a listing.',
-    type: 'Web App',
+    type: 'Mobile App',
     status: 'Completed',
     year: '2023',
     description:
-      'A real estate rental platform with Mapbox-powered search, virtual tour previews, saved listings, and an inquiry management system for landlords.',
-    tech: ['React.js', 'Mapbox', 'TypeScript', 'Node.js', 'PostgreSQL'],
+      'A performance-focused sports and footwear shopping app enabling customers to explore products, discover collections, manage orders, and complete secure purchases. Built to deliver a smooth and engaging digital shopping experience for athletes and enthusiasts..',
+    tech: ['React Native', 'TypeScript', 'Firebase', 'Redux Toolkit', 'Social Login', 'Security & Encription'],
+
     metrics: [
-      { n: '1.2k', l: 'Listings' },
-      { n: '300+', l: 'Users' },
-      { n: 'Map', l: 'Powered Search' },
+      { n: '2–3 sec', l: 'Launch Time' },
+      { n: '~60 FPS', l: 'FSFrame Rate (FPS)' },
+      { n: '1-2 sec', l: 'Screen Load Time' },
+      { n: '< 500 ms', l: 'API Response Time' },
     ],
     links: { live: '#', github: '#' },
-    accent: '#be185d',
+    accent: '#070769',
+  },
+  {
+    id: '06',
+    name: 'Mufti Jeans',
+    logo : MuftiLogo,
+    tagline: 'Find your next home, not just a listing.',
+    type: 'Mobile App',
+    status: 'Live',
+    year: '2023',
+    description:
+      'A modern fashion e-commerce app designed for effortless browsing, product discovery, secure checkout, order tracking, and personalised shopping. Built to deliver a fast and seamless digital fashion experience.',
+      tech: ['React Native', 'TypeScript', 'Firebase', 'Redux Toolkit', 'ShipRocket - Login & Checkout', 'Security & Encription'],
+    metrics: [
+      { n: '200+', l: 'Active Users' },
+      { n: 'Shiprocket', l: 'Powered Checkout' },
+      { n: '~60 FPS', l: 'FSFrame Rate (FPS)' },
+      { n: '1-2 sec', l: 'Screen Load Time' },
+      { n: '< 500 ms', l: 'API Response Time' },
+      { n: '< 1–2%', l: 'Network Failure Rate' },
+      { n: 'Stable', l: 'Memory Usage' },
+
+    ],
+    links: { live: '#', github: '#' },
+    accent: '#7d797aa0',
+  },
+  {
+    id: '07',
+    name: 'Pharma Source',
+    logo : PharmasourceLogo,
+    tagline: 'Find your next home, not just a listing.',
+    type: 'Mobile App',
+    status: 'Live',
+    year: '2023',
+    description:
+      'A comprehensive healthcare and pharmacy platform designed for seamless medicine discovery, product browsing, secure ordering, prescription management, and order tracking. Built to make accessing essential healthcare products simple, reliable, and convenient.',
+    tech: ['React Native', 'TypeScript', 'Magento'],
+    metrics: [
+      { n: 'q00+', l: 'Active Users' },
+      { n: '1-2 sec', l: 'Screen Load Time' },
+      { n: '< 500 ms', l: 'API Response Time' },
+      { n: '< 1–2%', l: 'Network Failure Rate' },
+    ],
+    links: { live: 'https://play.google.com/store/apps/details?id=in.pharmasource.app&hl=en_IN', github: '#' },
+    accent: '#6b80e7',
   },
 ];
 
@@ -182,7 +229,10 @@ const Projects = () => {
                   <span className="project-type-tag">{p.type}</span>
                   <span className="project-year">{p.year}</span>
                 </div>
+                <div className='project-logo-wrapper'>
+                <img className="project-logo" src={p.logo} alt={p.name} />
                 <h2 className="project-name">{p.name}</h2>
+                </div>
                 <p className="project-tagline">{p.tagline}</p>
                 <p className="project-desc">{p.description}</p>
 
