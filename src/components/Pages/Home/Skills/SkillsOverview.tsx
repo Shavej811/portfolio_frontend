@@ -36,22 +36,24 @@ const skillsData = [
     ],
   },
   {
-    category: 'DevOps & Tools',
-    accent: 'sand',
-    tag: 'Infra & Workflow',
-    skills: [
-      { name: 'Git / GitHub', level: 90 },
-      { name: 'Docker', level: 68 },
-      { name: 'CI/CD Pipelines', level: 70 },
-      { name: 'AWS Basics', level: 60 },
-    ],
-  },
+      category: 'DevOps & Tools',
+      accent: 'sand',
+      tag: 'Infra & Workflow',
+      skills: [
+        { name: 'Git / GitHub', level: 90 },
+        { name: 'Bitbucket', level: 75 },
+        { name: 'GitLab', level: 70 },
+        { name: 'CI/CD Pipelines', level: 80 },
+      ],
+    },
 ];
 
 const tools = [
   'React', 'React Native', 'Next.js', 'TypeScript', 'Node.js',
-  'MongoDB', 'PostgreSQL', 'Docker', 'Git', 'GitHub',
-  'Tailwind CSS', 'Express', 'REST API', 'AWS', 'Vite', 'Redux',
+  'MongoDB', 'PostgreSQL', 'Git', 'GitHub',
+  'Bitbucket', 'GitLab',
+  'Tailwind CSS', 'Express', 'REST API',
+  'Vite', 'Redux',
 ];
 
 // SVG icons per category

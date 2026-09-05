@@ -2,10 +2,10 @@ import './resume.css';
 
 const EXPERIENCE = [
   {
-    role: 'React Native Developer',
-    company: 'TechCraft Solutions',
+    role: 'React Developer',
+    company: '18th DigiTech',
     period: '2023 — Present',
-    location: 'Remote',
+    location: 'Noida, India',
     points: [
       'Built and shipped 3 cross-platform mobile apps with React Native & Expo, serving 10k+ active users.',
       'Architected scalable state management using Redux Toolkit and React Query, cutting API load times by 38%.',
@@ -98,9 +98,9 @@ const Resume = () => {
           <div className="resume-contact-grid">
             {[
               { label: 'Email', value: 'shavej@email.com', href: 'mailto:shavej@email.com' },
-              { label: 'Location', value: 'Delhi, India', href: '#' },
+              { label: 'Location', value: 'Noida, India', href: '#' },
               { label: 'GitHub', value: 'github.com/shavej', href: '#' },
-              { label: 'LinkedIn', value: 'linkedin.com/in/shavej', href: '#' },
+              { label: 'LinkedIn', value: 'linkedin.com/in/shavej-chaudhary', href: '#' },
             ].map(({ label, value, href }) => (
               <div key={label} className="resume-contact-item">
                 <span className="contact-label">{label}</span>
