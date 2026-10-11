@@ -22,7 +22,7 @@ const Footer = () => {
 
           <nav className="footer-links" aria-label="Footer links">
             <a href="https://github.com" target="_blank" rel="noreferrer" className="footer-link">GitHub</a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="footer-link">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/shavej-chaudhary-b46536258/" target="_blank" rel="noreferrer" className="footer-link">LinkedIn</a>
             <Link to="/contact" className="footer-link">Contact</Link>
           </nav>
         </div>

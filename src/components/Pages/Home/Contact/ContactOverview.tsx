@@ -17,6 +17,8 @@ interface FormState {
   message: string;
 }
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeazybg';
+
 // ── Icons ──────────────────────────────
 const ArrowIcon: React.FC = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -38,12 +40,6 @@ const LinkedinIcon: React.FC = () => (
   </svg>
 );
 
-const TwitterIcon: React.FC = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 4l16 16M4 20L20 4" />
-  </svg>
-);
-
 const EmailIcon: React.FC = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -60,10 +56,9 @@ const CheckIcon: React.FC = () => (
 
 // ── Data ───────────────────────────────
 const socials: SocialLink[] = [
-  { label: 'GitHub',      handle: '@shavej',          href: '#',                       accent: 'slate', icon: <GithubIcon />   },
-  { label: 'LinkedIn',    handle: 'Shavej Chaudhary', href: '#',                       accent: 'sand',  icon: <LinkedinIcon /> },
-  { label: 'Twitter / X', handle: '@shavej_dev',      href: '#',                       accent: 'slate', icon: <TwitterIcon />  },
-  { label: 'Email',       handle: 'shavej@email.com', href: 'mailto:shavej@email.com', accent: 'red',   icon: <EmailIcon />    },
+  { label: 'GitHub', handle: '@shavej', href: '#', accent: 'slate', icon: <GithubIcon /> },
+  { label: 'LinkedIn', handle: 'Shavej Chaudhary', href: 'https://www.linkedin.com/in/shavej-chaudhary-b46536258/', accent: 'sand', icon: <LinkedinIcon /> },
+  { label: 'Email', handle: 'choudharyshavej37@gmail.com', href: 'mailto:choudharyshavej37@gmail.com', accent: 'red', icon: <EmailIcon /> },
 ];
 
 // ── Visibility Hook ────────────────────
@@ -94,20 +89,49 @@ const ContactOverview: React.FC = () => {
   const [form, setForm]       = useState<FormState>({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent]       = useState(false);
   const [sending, setSending] = useState(false);
+  const [error, setError]     = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setForm(prev => ({ ...prev, [name]: value }));
+    if (error) setError('');
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSending(true);
-    setTimeout(() => { setSending(false); setSent(true); }, 1800);
+    setError('');
+
+    try {
+      const formData = new FormData();
+      formData.append('name', form.name);
+      formData.append('email', form.email);
+      formData.append('subject', form.subject);
+      formData.append('message', form.message);
+      formData.append('_replyto', form.email);
+      formData.append('_subject', `Portfolio enquiry: ${form.subject || 'New message'}`);
+
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Form submission failed');
+      }
+
+      setSent(true);
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      setError('Something went wrong while sending your message. Please try again or email me directly.');
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
     setSent(false);
+    setError('');
     setForm({ name: '', email: '', subject: '', message: '' });
   };
 
@@ -181,6 +205,10 @@ const ContactOverview: React.FC = () => {
                     rows={5} value={form.message} onChange={handleChange} required
                   />
                 </div>
+
+                {error && (
+                  <p className="co-error-message">{error}</p>
+                )}
 
                 <button
                   type="submit"

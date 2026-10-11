@@ -15,7 +15,7 @@ const SOCIAL_LINKS = [
   {
     label: 'LinkedIn',
     handle: 'Shavej Chaudhary',
-    href: '#',
+    href: 'https://www.linkedin.com/in/shavej-chaudhary-b46536258/',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -25,19 +25,9 @@ const SOCIAL_LINKS = [
     ),
   },
   {
-    label: 'Twitter / X',
-    handle: '@shavejdev',
-    href: '#',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M4 4l16 16M4 20L20 4" />
-      </svg>
-    ),
-  },
-  {
     label: 'Email',
-    handle: 'shavej@email.com',
-    href: 'mailto:shavej@email.com',
+    handle: 'choudharyshavej37@gmail.com',
+    href: 'mailto:choudharyshavej37@gmail.com',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -46,6 +36,8 @@ const SOCIAL_LINKS = [
     ),
   },
 ];
+
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeazybg';
 
 type FormState = { name: string; email: string; subject: string; message: string };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -61,8 +53,30 @@ const Contact = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('sending');
-    await new Promise((r) => setTimeout(r, 1600));
-    setStatus('sent');
+
+    try {
+      const formData = new FormData();
+      formData.append('name', form.name);
+      formData.append('email', form.email);
+      formData.append('subject', form.subject);
+      formData.append('message', form.message);
+      formData.append('_replyto', form.email);
+      formData.append('_subject', `Portfolio enquiry: ${form.subject || 'New message'}`);
+
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
+
+      setStatus('sent');
+      setForm({ name: '', email: '', subject: '', message: '' });
+    } catch (error) {
+      setStatus('error');
+    }
   };
 
   return (
@@ -109,6 +123,20 @@ const Contact = () => {
               <p className="form-success-sub">Thanks for reaching out. I'll get back to you within 24 hours.</p>
               <button className="form-reset-btn" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', subject: '', message: '' }); }}>
                 Send another
+              </button>
+            </div>
+          ) : status === 'error' ? (
+            <div className="form-success form-success--error">
+              <div className="form-success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v5M12 16h.01" />
+                </svg>
+              </div>
+              <h3 className="form-success-title">Something went wrong</h3>
+              <p className="form-success-sub">Please try again or email me directly at choudharyshavej37@gmail.com.</p>
+              <button className="form-reset-btn" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', subject: '', message: '' }); }}>
+                Try again
               </button>
             </div>
           ) : (
@@ -249,7 +277,7 @@ const Contact = () => {
                 <circle cx="12" cy="10" r="3" />
               </svg>
               <div>
-                <p className="location-city">Delhi, India</p>
+                <p className="location-city">Noida, India</p>
                 <p className="location-note">Open to remote worldwide</p>
               </div>
             </div>

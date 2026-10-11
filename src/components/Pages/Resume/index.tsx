@@ -1,4 +1,5 @@
 import './resume.css';
+import cvPdf from '../../../assets/Curriculum-Vitae/Curriculum-Vitae.pdf';
 
 const EXPERIENCE = [
   {
@@ -40,36 +41,60 @@ const EXPERIENCE = [
 
 const PROJECTS = [
   {
-    name: 'ShopSwift',
+    name: 'Joyalukkas Jewellery Shopping',
     type: 'Mobile App',
-    tech: ['React Native', 'Expo', 'Redux', 'Stripe'],
+    tech: ['React Native', 'Redux Toolkit', 'Payu', 'Razorpay', 'Firebase'],
     description:
-      'A full-featured e-commerce mobile app with cart management, real-time inventory, Stripe payments, and order tracking. Available on iOS & Android.',
-    link: '#',
+      'Feature-rich jewellery shopping app with secure checkout, product discovery, order tracking, and personalised user journeys for a premium retail experience.',
+    link: 'https://play.google.com/store/apps/details?id=com.joyalukkas.mcstaging.twa&hl=en_IN',
   },
   {
-    name: 'TrackFlow',
+    name: 'Joyalukkas Jewellery - Global',
     type: 'Mobile App',
-    tech: ['React Native', 'Firebase', 'React Query'],
+    tech: ['React Native', 'TypeScript', 'Stripe', 'Google Maps', 'GraphQL'],
     description:
-      'A productivity and habit-tracking app with streak analytics, push reminders, and cloud sync. Reached 2k+ downloads in the first month.',
+      'Global jewellery commerce app built for seamless browsing, secure payments, localisation, and consistent shopping experiences across markets.',
+    link: 'https://play.google.com/store/apps/details?id=app.bank.joyalukasapp&hl=en_IN',
+  },
+  {
+    name: "Nature's Basket Gourmet App",
+    type: 'Mobile App',
+    tech: ['React Native', 'TypeScript', 'Firebase', 'React Query', 'Reanimated'],
+    description:
+      'Premium grocery and gourmet ordering platform focused on product discovery, checkout flow, live location, and smooth mobile shopping journeys.',
+    link: 'https://play.google.com/store/apps/details?id=com.godrej.naturesbasketltd&hl=en_IN',
+  },
+  {
+    name: 'Wildcraft Shopping',
+    type: 'Mobile App',
+    tech: ['React Native', 'Expo', 'Firebase', 'Zustand', 'Live Search'],
+    description:
+      'Outdoor and lifestyle shopping app designed for faster browsing, better product discovery, and a smooth mobile-first retail experience.',
     link: '#',
   },
   {
-    name: 'Dashify',
-    type: 'Web App',
-    tech: ['React.js', 'TypeScript', 'Recharts', 'REST API'],
+    name: 'Asics India',
+    type: 'Mobile App',
+    tech: ['React Native', 'TypeScript', 'Firebase', 'Redux Toolkit', 'Security'],
     description:
-      'A SaaS analytics dashboard with real-time KPI cards, filterable data tables, and exportable reports. Used by 50+ small businesses.',
+      'Performance-focused sports shopping app built to deliver smooth product discovery, secure login, and efficient mobile commerce flows.',
+    link: 'https://play.google.com/store/apps/details?id=com.asics.india&hl=en_IN',
+  },
+  {
+    name: 'Mufti Jeans',
+    type: 'Mobile App',
+    tech: ['React Native', 'TypeScript', 'Firebase', 'Redux Toolkit', 'ShipRocket'],
+    description:
+      'Modern fashion e-commerce app with secure checkout, order tracking, and tailored shopping UX for a convenient mobile buying experience.',
     link: '#',
   },
   {
-    name: 'Folio.dev',
-    type: 'Web App',
-    tech: ['React.js', 'Vite', 'Framer Motion', 'CSS'],
+    name: 'Pharma Source',
+    type: 'Mobile App',
+    tech: ['React Native', 'TypeScript', 'Magento'],
     description:
-      'A portfolio builder web app where developers can generate and publish personal portfolio pages in under 5 minutes.',
-    link: '#',
+      'Healthcare and pharmacy platform for medicine discovery, order placement, prescription flow, and reliable mobile shopping for essentials.',
+    link: 'https://play.google.com/store/apps/details?id=in.pharmasource.app&hl=en_IN',
   },
 ];
 
@@ -97,25 +122,25 @@ const Resume = () => {
         <div className="resume-hero-right">
           <div className="resume-contact-grid">
             {[
-              { label: 'Email', value: 'shavej@email.com', href: 'mailto:shavej@email.com' },
+              { label: 'Email', value: 'choudharyshavej37@gmail.com', href: 'mailto:choudharyshavej37@gmail.com' },
               { label: 'Location', value: 'Noida, India', href: '#' },
               { label: 'GitHub', value: 'github.com/shavej', href: '#' },
-              { label: 'LinkedIn', value: 'linkedin.com/in/shavej-chaudhary', href: '#' },
+              { label: 'LinkedIn', value: 'linkedin.com/in/shavej-chaudhary-b46536258', href: 'https://www.linkedin.com/in/shavej-chaudhary-b46536258/' },
             ].map(({ label, value, href }) => (
               <div key={label} className="resume-contact-item">
                 <span className="contact-label">{label}</span>
-                <a href={href} className="contact-value">{value}</a>
+                <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel={href.startsWith('http') ? 'noreferrer' : undefined} className="contact-value">{value}</a>
               </div>
             ))}
           </div>
-          <a href="#" className="resume-download-btn" download>
+          <a href={cvPdf} className="resume-download-btn" download="Curriculum-Vitae.pdf">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M8 2v8M4 7l4 4 4-4M2 13h12" />
             </svg>
             Download PDF
           </a>
         </div>
-      </section>
+      </section> 
 
       <div className="resume-divider" />
 
@@ -123,7 +148,7 @@ const Resume = () => {
       <section className="resume-stats">
         {[
           { n: '3+', l: 'Years Experience' },
-          { n: '20+', l: 'Projects Shipped' },
+          { n: '7+', l: 'Projects Shipped' },
           { n: '10+', l: 'Happy Clients' },
           { n: '2', l: 'Platforms (iOS & Android)' },
         ].map(({ n, l }) => (
@@ -239,9 +264,14 @@ const Resume = () => {
               Education
             </h2>
             <div className="edu-item">
-              <p className="edu-degree">B.Tech — Computer Science</p>
-              <p className="edu-school">Guru Gobind Singh Indraprastha University</p>
-              <span className="edu-year">2018 — 2022</span>
+              <p className="edu-degree">Bachelor of Computer Application (BCA)</p>
+              <p className="edu-school">Krishna Group of Institutions, affiliated to Chaudhary Charan Singh University, Meerut</p>
+              <span className="edu-year">2019 — 2022</span>
+            </div>
+            <div className="edu-item">
+              <p className="edu-degree">Master of Computer Application (MCA) — Pursuing</p>
+              <p className="edu-school">Krishna Group of Institutions, affiliated to Dr. A.P.J. Abdul Kalam Technical University, Lucknow</p>
+              <span className="edu-year">2026 — Present</span>
             </div>
           </section>
 

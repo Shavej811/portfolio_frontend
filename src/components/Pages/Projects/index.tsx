@@ -88,7 +88,10 @@ const PROJECTS = [
       { n: '3.6★', l: 'App Store' },
       { n: '95%', l: 'Faster Checkout' },
     ],
-    links: { live: '#', github: '#' },
+    links: {
+      live: 'https://play.google.com/store/search?q=wildcraft%20shoppin&c=apps&hl=en_IN',
+      github: 'https://apps.apple.com/in/app/wildcraft-online-shopping-app/id1453009632',
+    },
     accent: '#e35205',
   },
   {
@@ -97,7 +100,7 @@ const PROJECTS = [
     logo : AsicsLogo,
     tagline: 'Find your next home, not just a listing.',
     type: 'Mobile App',
-    status: 'Completed',
+    status: 'Live',
     year: '2023',
     description:
       'A performance-focused sports and footwear shopping app enabling customers to explore products, discover collections, manage orders, and complete secure purchases. Built to deliver a smooth and engaging digital shopping experience for athletes and enthusiasts..',
@@ -109,7 +112,10 @@ const PROJECTS = [
       { n: '1-2 sec', l: 'Screen Load Time' },
       { n: '< 500 ms', l: 'API Response Time' },
     ],
-    links: { live: '#', github: '#' },
+    links: {
+      live: 'https://play.google.com/store/apps/details?id=com.asics.india&hl=en_IN',
+      github: 'https://apps.apple.com/in/app/asics-india/id6778295821',
+    },
     accent: '#070769',
   },
   {
@@ -133,7 +139,10 @@ const PROJECTS = [
       { n: 'Stable', l: 'Memory Usage' },
 
     ],
-    links: { live: '#', github: '#' },
+    links: {
+      live: 'https://play.google.com/store/search?q=mufti%20jeans&c=apps&hl=en_IN',
+      github: 'https://apps.apple.com/in/app/mufti-jeans/id6793793635',
+    },
     accent: '#7d797aa0',
   },
   {

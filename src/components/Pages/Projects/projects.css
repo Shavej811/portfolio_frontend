@@ -258,6 +258,8 @@
   width: clamp(1.8rem, 3vw, 2.6rem);
   border-radius: 0.5rem;
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .project-name {
@@ -639,6 +641,16 @@
 
   .project-name {
     font-size: clamp(2rem, 10vw, 2.8rem);
+  }
+
+  .project-logo-wrapper {
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .project-logo {
+    height: 2.7rem;
+    width: 2.7rem;
   }
 
   .project-tagline {

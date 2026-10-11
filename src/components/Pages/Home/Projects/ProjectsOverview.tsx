@@ -4,21 +4,6 @@ import './projects-overview.css';
 const projects = [
   {
     id: '01',
-    name: 'SHAVEJ PORTFOLIO',
-    tagline: 'Personal brand & portfolio',
-    desc: 'A high-performance portfolio built with React & TypeScript, featuring smooth animations, dark aesthetic, and fully responsive design.',
-    tech: ['React', 'TypeScript', 'CSS', 'Framer Motion'],
-    year: '2026',
-    type: 'Personal',
-    accent: 'red',
-    status: 'live',
-    metrics: [{ n: '100', l: 'Lighthouse' }, { n: '<1s', l: 'Load Time' }],
-    link: '#',
-    github: '#',
-  },
-
-  {
-    id: '05',
     name: 'Joyalukkas Jewellery Shopping',
     tagline: 'A World of Jewellery, One Tap Away, Explore your favourite Jewellery within India.',
     desc: 'A feature-rich jewellery e-commerce app offering seamless product discovery, personalised shopping, secure payments, store integration, order tracking, and real-time notifications. Built to deliver a premium and reliable jewellery shopping experience.',
@@ -32,7 +17,7 @@ const projects = [
     github: '#',
   },
   {
-    id: '06',
+    id: '02',
     name: 'Joyalukkas Jewellery - Global',
     tagline: 'A Global Jewellery Experience, Designed for Everyone.',
     desc: 'A global jewellery shopping platform designed for seamless browsing, product discovery, secure checkout, order management, and personalised experiences. Built to provide a consistent and premium digital jewellery experience across markets.',
@@ -46,7 +31,7 @@ const projects = [
     github: '#',
   },
   {
-    id: '07',
+    id: '03',
     name: "Nature's Basket Gourmet App",
     tagline: 'A Premium Grocery Experience, Designed for Modern Living.',
     desc: 'A premium grocery and gourmet food shopping app featuring curated products, personalised discovery, seamless checkout, order tracking, and convenient delivery management. Built to make premium grocery shopping effortless and engaging.',
@@ -60,7 +45,7 @@ const projects = [
     github: '#',
   },
   {
-    id: '08',
+    id: '04',
     name: 'Wildcraft Shopping',
     tagline: 'Gear Up for Every Adventure.',
     desc: 'A feature-rich outdoor and lifestyle shopping app offering intuitive product discovery, category browsing, secure payments, order tracking, and personalised shopping experiences. Built for a fast, seamless, and mobile-first retail experience.',
@@ -70,11 +55,11 @@ const projects = [
     accent: 'red',
     status: 'live',
     metrics: [{ n: '500+', l: 'Downloads' }, { n: '4.1', l: 'Play Store' }, { n: '3.6', l: 'App Store' }, { n: '95', l: 'Faster Checkout' }],
-    link: '#',
-    github: '#',
+    link: 'https://play.google.com/store/search?q=wildcraft%20shoppin&c=apps&hl=en_IN',
+    github: 'https://apps.apple.com/in/app/wildcraft-online-shopping-app/id1453009632',
   },
   {
-    id: '09',
+    id: '05',
     name: 'Asics India',
     tagline: 'Find your next home, not just a listing.',
     desc: 'A performance-focused sports and footwear shopping app enabling customers to explore products, discover collections, manage orders, and complete secure purchases. Built to deliver a smooth and engaging digital shopping experience for athletes and enthusiasts.',
@@ -82,13 +67,13 @@ const projects = [
     year: '2023',
     type: 'Mobile App',
     accent: 'sand',
-    status: 'wip',
+    status: 'live',
     metrics: [{ n: '2-3', l: 'Launch Time' }, { n: '60', l: 'FPS' }, { n: '1-2', l: 'Screen Load' }, { n: '<500', l: 'API Response' }],
     link: '#',
     github: '#',
   },
   {
-    id: '10',
+    id: '06',
     name: 'Mufti Jeans',
     tagline: 'Find your next home, not just a listing.',
     desc: 'A modern fashion e-commerce app designed for effortless browsing, product discovery, secure checkout, order tracking, and personalised shopping. Built to deliver a fast and seamless digital fashion experience.',
@@ -98,11 +83,11 @@ const projects = [
     accent: 'slate',
     status: 'live',
     metrics: [{ n: '200+', l: 'Active Users' }, { n: 'Shiprocket', l: 'Powered Checkout' }, { n: '60', l: 'FPS' }, { n: '1-2', l: 'Screen Load' }, { n: '<1-2', l: 'Network Failure' }, { n: 'Stable', l: 'Memory Usage' }],
-    link: '#',
-    github: '#',
+    link: 'https://play.google.com/store/search?q=mufti%20jeans&c=apps&hl=en_IN',
+    github: 'https://apps.apple.com/in/app/mufti-jeans/id6793793635',
   },
   {
-    id: '11',
+    id: '07',
     name: 'Pharma Source',
     tagline: 'Find your next home, not just a listing.',
     desc: 'A comprehensive healthcare and pharmacy platform designed for seamless medicine discovery, product browsing, secure ordering, prescription management, and order tracking. Built to make accessing essential healthcare products simple, reliable, and convenient.',
@@ -265,7 +250,7 @@ function ProjectsOverview() {
 
       {/* ── CTA ── */}
       <div className="po-cta-wrap">
-        <a href="#" className="po-cta">
+        <a href="/projects" className="po-cta">
           View All Projects <ArrowIcon />
         </a>
       </div>
