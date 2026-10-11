@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import './projects-overview.css';
 
 const projects = [
@@ -250,9 +251,9 @@ function ProjectsOverview() {
 
       {/* ── CTA ── */}
       <div className="po-cta-wrap">
-        <a href="/projects" className="po-cta">
+        <Link to="/projects" className="po-cta">
           View All Projects <ArrowIcon />
-        </a>
+        </Link>
       </div>
 
     </section>
