@@ -233,10 +233,22 @@
 }
 
 .field-error {
+  display: block;
+  min-height: 2.8em;
   font-size: 0.68rem;
   color: #fca5a5;
   line-height: 1.4;
   margin-top: 2px;
+}
+
+.form-status-message {
+  display: flex;
+  align-items: center;
+  min-height: 2.8em;
+  margin: 0;
+  color: #fca5a5;
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
 
 /* Select arrow */

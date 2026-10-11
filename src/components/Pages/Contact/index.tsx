@@ -78,6 +78,7 @@ const Contact = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
+    if (status === 'error') setStatus('idle');
 
     if (validationErrors[name as keyof FormState]) {
       setValidationErrors((prev) => ({ ...prev, [name]: undefined }));
@@ -113,17 +114,16 @@ const Contact = () => {
       formData.append('_replyto', form.email);
       formData.append('_subject', `Portfolio enquiry: ${form.subject || 'New message'}`);
 
-        const response = await fetch(FORMSPREE_ENDPOINT, {
-          method: 'POST',
-          body: formData,
-        });
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
 
+      if (!response.ok) {
         const responseText = await response.text();
-        const isSuccess = response.status >= 200 && response.status < 400;
-
-        if (!isSuccess) {
-          throw new Error(responseText || 'Submission failed');
-        }
+        throw new Error(responseText || `Formspree returned ${response.status}`);
+      }
 
       setStatus('sent');
       setForm({ name: '', email: '', subject: '', message: '' });
@@ -179,20 +179,6 @@ const Contact = () => {
                 Send another
               </button>
             </div>
-          ) : status === 'error' ? (
-            <div className="form-success form-success--error">
-              <div className="form-success-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 8v5M12 16h.01" />
-                </svg>
-              </div>
-              <h3 className="form-success-title">Something went wrong</h3>
-              <p className="form-success-sub">Please try again or email me directly at choudharyshavej37@gmail.com.</p>
-              <button className="form-reset-btn" onClick={() => { setStatus('idle'); setForm({ name: '', email: '', subject: '', message: '' }); }}>
-                Try again
-              </button>
-            </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <input
@@ -217,7 +203,9 @@ const Contact = () => {
                     required
                     autoComplete="name"
                   />
-                  {validationErrors.name && <span className="field-error">{validationErrors.name}</span>}
+                  <span className="field-error" aria-live="polite" aria-hidden={!validationErrors.name}>
+                    {validationErrors.name || '\u00a0'}
+                  </span>
                 </div>
                 <div className="form-field">
                   <label className="form-label" htmlFor="email">Email Address</label>
@@ -232,7 +220,9 @@ const Contact = () => {
                     required
                     autoComplete="email"
                   />
-                  {validationErrors.email && <span className="field-error">{validationErrors.email}</span>}
+                  <span className="field-error" aria-live="polite" aria-hidden={!validationErrors.email}>
+                    {validationErrors.email || '\u00a0'}
+                  </span>
                 </div>
               </div>
 
@@ -252,7 +242,9 @@ const Contact = () => {
                   <option value="collab">Collaboration</option>
                   <option value="other">Just saying hi</option>
                 </select>
-                {validationErrors.subject && <span className="field-error">{validationErrors.subject}</span>}
+                <span className="field-error" aria-live="polite" aria-hidden={!validationErrors.subject}>
+                  {validationErrors.subject || '\u00a0'}
+                </span>
               </div>
 
               <div className="form-field">
@@ -268,8 +260,14 @@ const Contact = () => {
                   rows={6}
                 />
                 <span className="form-char-count">{form.message.length} / 1000</span>
-                {validationErrors.message && <span className="field-error">{validationErrors.message}</span>}
+                <span className="field-error" aria-live="polite" aria-hidden={!validationErrors.message}>
+                  {validationErrors.message || '\u00a0'}
+                </span>
               </div>
+
+              <p className="form-status-message" role={status === 'error' ? 'alert' : undefined} aria-live="polite">
+                {status === 'error' ? 'Unable to send your message. Please try again or email me directly at choudharyshavej37@gmail.com.' : '\u00a0'}
+              </p>
 
               <button
                 className={`form-submit ${status === 'sending' ? 'form-submit--sending' : ''}`}

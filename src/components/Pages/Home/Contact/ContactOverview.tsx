@@ -162,14 +162,13 @@ const ContactOverview: React.FC = () => {
 
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
+        headers: { Accept: 'application/json' },
         body: formData,
       });
 
-      const responseText = await response.text();
-      const isSuccess = response.status >= 200 && response.status < 400;
-
-      if (!isSuccess) {
-        throw new Error(responseText || 'Form submission failed');
+      if (!response.ok) {
+        const responseText = await response.text();
+        throw new Error(responseText || `Formspree returned ${response.status}`);
       }
 
       setSent(true);
@@ -238,7 +237,9 @@ const ContactOverview: React.FC = () => {
                       placeholder="Shavej Chaudhary"
                       value={form.name} onChange={handleChange} required
                     />
-                    {validationErrors.name && <span className="co-field-error">{validationErrors.name}</span>}
+                    <span className="co-field-error" aria-live="polite" aria-hidden={!validationErrors.name}>
+                      {validationErrors.name || '\u00a0'}
+                    </span>
                   </div>
                   <div className="co-field">
                     <label className="co-field-label" htmlFor="co-email">Email Address</label>
@@ -248,7 +249,9 @@ const ContactOverview: React.FC = () => {
                       placeholder="you@email.com"
                       value={form.email} onChange={handleChange} required
                     />
-                    {validationErrors.email && <span className="co-field-error">{validationErrors.email}</span>}
+                    <span className="co-field-error" aria-live="polite" aria-hidden={!validationErrors.email}>
+                      {validationErrors.email || '\u00a0'}
+                    </span>
                   </div>
                 </div>
 
@@ -260,7 +263,9 @@ const ContactOverview: React.FC = () => {
                     placeholder="Project enquiry / Collaboration / Other"
                     value={form.subject} onChange={handleChange} required
                   />
-                  {validationErrors.subject && <span className="co-field-error">{validationErrors.subject}</span>}
+                  <span className="co-field-error" aria-live="polite" aria-hidden={!validationErrors.subject}>
+                    {validationErrors.subject || '\u00a0'}
+                  </span>
                 </div>
 
                 <div className="co-field">
@@ -271,12 +276,14 @@ const ContactOverview: React.FC = () => {
                     placeholder="Tell me about your project or idea..."
                     rows={5} value={form.message} onChange={handleChange} required
                   />
-                  {validationErrors.message && <span className="co-field-error">{validationErrors.message}</span>}
+                  <span className="co-field-error" aria-live="polite" aria-hidden={!validationErrors.message}>
+                    {validationErrors.message || '\u00a0'}
+                  </span>
                 </div>
 
-                {error && (
-                  <p className="co-error-message">{error}</p>
-                )}
+                <p className="co-error-message" role={error ? 'alert' : undefined} aria-live="polite">
+                  {error || '\u00a0'}
+                </p>
 
                 <button
                   type="submit"
