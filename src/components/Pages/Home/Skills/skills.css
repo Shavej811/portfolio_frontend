@@ -14,13 +14,11 @@
 .skills-header {
   padding-bottom: 2.5rem;
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+  transition: opacity 0.75s var(--ease);
 }
 
 .skills-header--visible {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .skills-eyebrow {
@@ -244,13 +242,11 @@
   flex-direction: column;
   gap: 6px;
   opacity: 0;
-  transform: translateX(-10px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  transition: opacity 0.5s var(--ease);
 }
 
 .skill-bar-row--visible {
   opacity: 1;
-  transform: translateX(0);
 }
 
 .skill-bar-top {

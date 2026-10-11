@@ -137,7 +137,7 @@ const ContactOverview: React.FC = () => {
 
     const validation = validateForm(form);
     if (validation) {
-      setError(validation);
+      setError('');
       setValidationErrors({
         name: form.name.trim().length < 3 ? 'Name must be at least 3 characters long.' : undefined,
         email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) ? 'Please enter a valid email address.' : undefined,
@@ -175,7 +175,7 @@ const ContactOverview: React.FC = () => {
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
       console.error('Form submission error:', err);
-      setError('Something went wrong while sending your message. Please try again or email me directly.');
+      setError('Message could not be sent. Please try again or email me directly.');
     } finally {
       setSending(false);
     }
@@ -215,10 +215,13 @@ const ContactOverview: React.FC = () => {
           ref={formEl.ref}
           className={`co-form-wrap${formEl.visible ? ' co-form-wrap--visible' : ''}`}
         >
-          {!sent ? (
-            <>
-              <p className="co-form-label">Send a Message</p>
-              <form className="co-form" onSubmit={handleSubmit} noValidate>
+          <p className="co-form-label">Send a Message</p>
+          <form
+            className={`co-form${sent ? ' co-form--sent' : ''}`}
+            onSubmit={handleSubmit}
+            noValidate
+            aria-hidden={sent}
+          >
                 <input
                   type="text"
                   name="_gotcha"
@@ -296,10 +299,9 @@ const ContactOverview: React.FC = () => {
                   }
                 </button>
 
-              </form>
-            </>
-          ) : (
-            <div className="co-success">
+          </form>
+          {sent && (
+            <div className="co-success" role="status" aria-live="polite">
               <div className="co-success-icon"><CheckIcon /></div>
               <h3 className="co-success-title">Message Sent!</h3>
               <p className="co-success-text">

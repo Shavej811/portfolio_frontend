@@ -296,6 +296,7 @@ html, body {
 .hero-right {
   position: relative;
   flex: 1;
+  min-height: calc(100vh - 64px);
   background:
     radial-gradient(ellipse 70% 60% at 48% 30%, #1e1a14 0%, #12100d 40%, #0a0908 100%);
   display: flex;
@@ -579,13 +580,11 @@ html, body {
 ═══════════════════════════════════════ */
 .anim {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transition: opacity 0.65s var(--ease);
 }
 
 .anim.show {
   opacity: 1;
-  transform: translateY(0);
 }
 
 .anim:nth-child(1) { transition-delay: 0.05s; }
