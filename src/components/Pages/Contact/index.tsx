@@ -41,17 +41,67 @@ const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeazybg';
 
 type FormState = { name: string; email: string; subject: string; message: string };
 type Status = 'idle' | 'sending' | 'sent' | 'error';
+type ValidationErrors = Partial<Record<keyof FormState, string>>;
+
+const validateContactForm = (form: FormState) => {
+  const errors: ValidationErrors = {};
+  const trimmedName = form.name.trim();
+  const trimmedEmail = form.email.trim();
+  const trimmedSubject = form.subject.trim();
+  const trimmedMessage = form.message.trim();
+
+  if (trimmedName.length < 3) {
+    errors.name = 'Name must be at least 3 characters long.';
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(trimmedEmail)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (trimmedSubject.length < 3) {
+    errors.subject = 'Subject must be at least 3 characters long.';
+  }
+
+  if (trimmedMessage.length < 20) {
+    errors.message = 'Message must be at least 20 characters long.';
+  }
+
+  return errors;
+};
 
 const Contact = () => {
   const [form, setForm] = useState<FormState>({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState<Status>('idle');
+  const [validationErrors, setValidationErrors] = useState<ValidationErrors>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+
+    if (validationErrors[name as keyof FormState]) {
+      setValidationErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    const formElement = e.currentTarget as HTMLFormElement;
+    const honeypot = (formElement.querySelector('input[name="_gotcha"]') as HTMLInputElement | null)?.value?.trim() || '';
+
+    if (honeypot) {
+      return;
+    }
+
+    const errors = validateContactForm(form);
+    if (Object.keys(errors).length > 0) {
+      setValidationErrors(errors);
+      setStatus('idle');
+      return;
+    }
+
+    setValidationErrors({});
     setStatus('sending');
 
     try {
@@ -63,18 +113,22 @@ const Contact = () => {
       formData.append('_replyto', form.email);
       formData.append('_subject', `Portfolio enquiry: ${form.subject || 'New message'}`);
 
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        body: formData,
-      });
+        const response = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          body: formData,
+        });
 
-      if (!response.ok) {
-        throw new Error('Submission failed');
-      }
+        const responseText = await response.text();
+        const isSuccess = response.status >= 200 && response.status < 400;
+
+        if (!isSuccess) {
+          throw new Error(responseText || 'Submission failed');
+        }
 
       setStatus('sent');
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (error) {
+      console.error('Form submission error:', error);
       setStatus('error');
     }
   };
@@ -141,11 +195,19 @@ const Contact = () => {
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              <input
+                type="text"
+                name="_gotcha"
+                style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                tabIndex={-1}
+                autoComplete="new-password"
+                aria-hidden="true"
+              />
               <div className="form-row">
                 <div className="form-field">
                   <label className="form-label" htmlFor="name">Full Name</label>
                   <input
-                    className="form-input"
+                    className={`form-input ${validationErrors.name ? 'form-input--error' : ''}`}
                     id="name"
                     name="name"
                     type="text"
@@ -155,11 +217,12 @@ const Contact = () => {
                     required
                     autoComplete="name"
                   />
+                  {validationErrors.name && <span className="field-error">{validationErrors.name}</span>}
                 </div>
                 <div className="form-field">
                   <label className="form-label" htmlFor="email">Email Address</label>
                   <input
-                    className="form-input"
+                    className={`form-input ${validationErrors.email ? 'form-input--error' : ''}`}
                     id="email"
                     name="email"
                     type="email"
@@ -169,13 +232,14 @@ const Contact = () => {
                     required
                     autoComplete="email"
                   />
+                  {validationErrors.email && <span className="field-error">{validationErrors.email}</span>}
                 </div>
               </div>
 
               <div className="form-field">
                 <label className="form-label" htmlFor="subject">Subject</label>
                 <select
-                  className="form-input form-select"
+                  className={`form-input form-select ${validationErrors.subject ? 'form-input--error' : ''}`}
                   id="subject"
                   name="subject"
                   value={form.subject}
@@ -188,12 +252,13 @@ const Contact = () => {
                   <option value="collab">Collaboration</option>
                   <option value="other">Just saying hi</option>
                 </select>
+                {validationErrors.subject && <span className="field-error">{validationErrors.subject}</span>}
               </div>
 
               <div className="form-field">
                 <label className="form-label" htmlFor="message">Message</label>
                 <textarea
-                  className="form-input form-textarea"
+                  className={`form-input form-textarea ${validationErrors.message ? 'form-input--error' : ''}`}
                   id="message"
                   name="message"
                   placeholder="Tell me about your project, timeline, budget — anything helps."
@@ -203,6 +268,7 @@ const Contact = () => {
                   rows={6}
                 />
                 <span className="form-char-count">{form.message.length} / 1000</span>
+                {validationErrors.message && <span className="field-error">{validationErrors.message}</span>}
               </div>
 
               <button

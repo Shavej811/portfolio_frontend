@@ -221,10 +221,22 @@
   background: rgba(255, 255, 255, 0.04);
 }
 
+.form-input--error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
 .form-input:focus {
   border-color: var(--accent-sand-border);
   background: rgba(255, 255, 255, 0.04);
   box-shadow: 0 0 0 3px rgba(200, 184, 154, 0.06);
+}
+
+.field-error {
+  font-size: 0.68rem;
+  color: #fca5a5;
+  line-height: 1.4;
+  margin-top: 2px;
 }
 
 /* Select arrow */

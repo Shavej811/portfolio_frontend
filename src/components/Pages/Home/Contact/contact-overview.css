@@ -153,6 +153,19 @@
   box-shadow: 0 0 0 3px rgba(232, 57, 42, 0.08);
 }
 
+.co-input--error,
+.co-textarea.co-input--error {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+.co-field-error {
+  font-size: 0.68rem;
+  color: #fca5a5;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
 .co-textarea {
   min-height: 130px;
   line-height: 1.7;

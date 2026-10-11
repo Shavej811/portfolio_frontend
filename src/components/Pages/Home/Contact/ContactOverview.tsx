@@ -17,6 +17,32 @@ interface FormState {
   message: string;
 }
 
+const validateForm = (form: FormState) => {
+  const trimmedName = form.name.trim();
+  const trimmedEmail = form.email.trim();
+  const trimmedSubject = form.subject.trim();
+  const trimmedMessage = form.message.trim();
+
+  if (trimmedName.length < 3) {
+    return 'Name must be at least 3 characters long.';
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(trimmedEmail)) {
+    return 'Please enter a valid email address.';
+  }
+
+  if (trimmedSubject.length < 3) {
+    return 'Subject must be at least 3 characters long.';
+  }
+
+  if (trimmedMessage.length < 20) {
+    return 'Message must be at least 20 characters long.';
+  }
+
+  return '';
+};
+
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdeazybg';
 
 // ── Icons ──────────────────────────────
@@ -90,15 +116,38 @@ const ContactOverview: React.FC = () => {
   const [sent, setSent]       = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError]     = useState('');
+  const [validationErrors, setValidationErrors] = useState<Partial<Record<keyof FormState, string>>>({});
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setForm(prev => ({ ...prev, [name]: value }));
+    if (validationErrors[name as keyof FormState]) {
+      setValidationErrors(prev => ({ ...prev, [name]: undefined }));
+    }
     if (error) setError('');
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const honeypot = (e.currentTarget.querySelector('input[name="_gotcha"]') as HTMLInputElement | null)?.value?.trim() || '';
+    if (honeypot) {
+      return;
+    }
+
+    const validation = validateForm(form);
+    if (validation) {
+      setError(validation);
+      setValidationErrors({
+        name: form.name.trim().length < 3 ? 'Name must be at least 3 characters long.' : undefined,
+        email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) ? 'Please enter a valid email address.' : undefined,
+        subject: form.subject.trim().length < 3 ? 'Subject must be at least 3 characters long.' : undefined,
+        message: form.message.trim().length < 20 ? 'Message must be at least 20 characters long.' : undefined,
+      });
+      return;
+    }
+
+    setValidationErrors({});
     setSending(true);
     setError('');
 
@@ -116,13 +165,17 @@ const ContactOverview: React.FC = () => {
         body: formData,
       });
 
-      if (!response.ok) {
-        throw new Error('Form submission failed');
+      const responseText = await response.text();
+      const isSuccess = response.status >= 200 && response.status < 400;
+
+      if (!isSuccess) {
+        throw new Error(responseText || 'Form submission failed');
       }
 
       setSent(true);
       setForm({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
+      console.error('Form submission error:', err);
       setError('Something went wrong while sending your message. Please try again or email me directly.');
     } finally {
       setSending(false);
@@ -167,23 +220,35 @@ const ContactOverview: React.FC = () => {
             <>
               <p className="co-form-label">Send a Message</p>
               <form className="co-form" onSubmit={handleSubmit} noValidate>
+                <input
+                  type="text"
+                  name="_gotcha"
+                  style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
+                  tabIndex={-1}
+                  autoComplete="new-password"
+                  aria-hidden="true"
+                />
 
                 <div className="co-form-row">
                   <div className="co-field">
                     <label className="co-field-label" htmlFor="co-name">Full Name</label>
                     <input
                       id="co-name" name="name" type="text"
-                      className="co-input" placeholder="Shavej Chaudhary"
+                      className={`co-input ${validationErrors.name ? 'co-input--error' : ''}`}
+                      placeholder="Shavej Chaudhary"
                       value={form.name} onChange={handleChange} required
                     />
+                    {validationErrors.name && <span className="co-field-error">{validationErrors.name}</span>}
                   </div>
                   <div className="co-field">
                     <label className="co-field-label" htmlFor="co-email">Email Address</label>
                     <input
                       id="co-email" name="email" type="email"
-                      className="co-input" placeholder="you@email.com"
+                      className={`co-input ${validationErrors.email ? 'co-input--error' : ''}`}
+                      placeholder="you@email.com"
                       value={form.email} onChange={handleChange} required
                     />
+                    {validationErrors.email && <span className="co-field-error">{validationErrors.email}</span>}
                   </div>
                 </div>
 
@@ -191,19 +256,22 @@ const ContactOverview: React.FC = () => {
                   <label className="co-field-label" htmlFor="co-subject">Subject</label>
                   <input
                     id="co-subject" name="subject" type="text"
-                    className="co-input" placeholder="Project enquiry / Collaboration / Other"
+                    className={`co-input ${validationErrors.subject ? 'co-input--error' : ''}`}
+                    placeholder="Project enquiry / Collaboration / Other"
                     value={form.subject} onChange={handleChange} required
                   />
+                  {validationErrors.subject && <span className="co-field-error">{validationErrors.subject}</span>}
                 </div>
 
                 <div className="co-field">
                   <label className="co-field-label" htmlFor="co-message">Message</label>
                   <textarea
                     id="co-message" name="message"
-                    className="co-textarea"
+                    className={`co-textarea ${validationErrors.message ? 'co-input--error' : ''}`}
                     placeholder="Tell me about your project or idea..."
                     rows={5} value={form.message} onChange={handleChange} required
                   />
+                  {validationErrors.message && <span className="co-field-error">{validationErrors.message}</span>}
                 </div>
 
                 {error && (
