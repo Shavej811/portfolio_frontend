@@ -19,7 +19,7 @@ const PROJECTS = [
       'A feature-rich jewellery e-commerce app offering seamless product discovery, personalised shopping, secure payments, store integration, order tracking, and real-time notifications. Built to deliver a premium and reliable jewellery shopping experience.',
     tech: ['React Native', 'Redux Toolkit', 'Payu','Razorpay', 'Firebase', 'Mo-engage', 'GA4 - Analytics'],
     metrics: [
-      { n: '1L+', l: 'Active Users' },
+      { n: '5L+', l: 'Active Users' },
       { n: '4.7★', l: 'Play Store' },
       { n: '4.7★', l: 'App Store' },
       { n: '99%', l: 'Faster Checkout' },
@@ -42,7 +42,7 @@ const PROJECTS = [
       'A global jewellery shopping platform designed for seamless browsing, product discovery, secure checkout, order management, and personalised experiences. Built to provide a consistent and premium digital jewellery experience across markets.',
      tech: ['React Native', 'TypeScript', 'Redux ToolKit', 'Tap Pay', 'Stripe','Google Maps', 'Apple Maps','Graphql', 'Firebase', 'Mo-engage'],
     metrics: [
-       { n: '1L+', l: 'Active Users' },
+       { n: '5L+', l: 'Active Users' },
       { n: '4.7★', l: 'Play Store' },
       { n: '4.6★', l: 'App Store' },
       { n: '99%', l: 'Faster Checkout' },
@@ -130,7 +130,7 @@ const PROJECTS = [
       'A modern fashion e-commerce app designed for effortless browsing, product discovery, secure checkout, order tracking, and personalised shopping. Built to deliver a fast and seamless digital fashion experience.',
       tech: ['React Native', 'TypeScript', 'Firebase', 'Redux Toolkit', 'ShipRocket - Login & Checkout', 'Security & Encription'],
     metrics: [
-      { n: '200+', l: 'Active Users' },
+      { n: '10k+', l: 'Active Users' },
       { n: 'Shiprocket', l: 'Powered Checkout' },
       { n: '~60 FPS', l: 'FSFrame Rate (FPS)' },
       { n: '1-2 sec', l: 'Screen Load Time' },
@@ -157,7 +157,7 @@ const PROJECTS = [
       'A comprehensive healthcare and pharmacy platform designed for seamless medicine discovery, product browsing, secure ordering, prescription management, and order tracking. Built to make accessing essential healthcare products simple, reliable, and convenient.',
     tech: ['React Native', 'TypeScript', 'Magento'],
     metrics: [
-      { n: 'q00+', l: 'Active Users' },
+      { n: '100+', l: 'Active Users' },
       { n: '1-2 sec', l: 'Screen Load Time' },
       { n: '< 500 ms', l: 'API Response Time' },
       { n: '< 1–2%', l: 'Network Failure Rate' },
